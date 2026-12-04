@@ -128,6 +128,23 @@ procurar o cron aqui não acha.
 
 ---
 
+## Workflows
+
+| arquivo | o que faz | quando roda | escreve no repo |
+|---|---|---|---|
+| `ci.yml` | lint e testes | push, pull request | sem bloco `permissions`: herda o padrão do repositório |
+| `focus-download.yml` | baixa o PDF do Focus e extrai o texto | só `workflow_dispatch` | sem bloco `permissions`: herda o padrão |
+| `sincronizar-convencoes.yml` | traz o `CONVENCOES-COMUNS.md` canônico | `17 8 * * 1`; manual | **sim** (via PR) |
+
+Não há cron semanal do Focus aqui: quem dispara a rotina é a Routine do Claude
+Code, e `focus-download.yml` existe para o caso de precisar rodar a parte
+determinística à mão. Procurar um agendamento neste repositório e não achar
+não é sinal de que algo quebrou.
+
+Os dois primeiros não declaram `permissions`, então valem as permissões padrão
+do repositório, que são uma configuração e podem mudar sem que nada aqui mude.
+Declarar `contents: read` neles fecharia essa ponta.
+
 ## Convenções (comuns aos outros repositórios)
 
 - **Português** em comentário, docstring, nome de função, teste e mensagem de
